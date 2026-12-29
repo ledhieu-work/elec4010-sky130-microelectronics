@@ -1,0 +1,39 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798542317
+<< metal1 >>
+rect 106 458 132 462
+rect 102 202 132 458
+rect 192 266 282 270
+rect 102 196 128 202
+rect 192 186 284 266
+rect 194 166 284 186
+rect 244 128 284 166
+rect 140 -452 174 120
+rect 244 -490 282 128
+rect 100 -564 126 -532
+rect 100 -794 128 -564
+rect 184 -568 282 -490
+rect 188 -626 282 -568
+rect 188 -628 266 -626
+rect 198 -654 214 -650
+rect 102 -796 128 -794
+use sky130_fd_pr__nfet_01v8_VZA82K  sky130_fd_pr__nfet_01v8_VZA82K_0
+timestamp 1798533174
+transform -1 0 157 0 1 -559
+box -211 -279 211 279
+use sky130_fd_pr__pfet_01v8_QW7RWQ  sky130_fd_pr__pfet_01v8_QW7RWQ_0
+timestamp 1798533174
+transform 1 0 158 0 1 231
+box -211 -284 211 284
+<< labels >>
+flabel metal1 150 -186 168 -158 0 FreeSans 160 0 0 0 A
+port 2 nsew
+flabel metal1 254 -182 272 -154 0 FreeSans 160 0 0 0 VOUT
+port 3 nsew
+flabel metal1 106 404 126 434 0 FreeSans 160 0 0 0 VDD
+port 4 nsew
+flabel metal1 104 -760 124 -740 0 FreeSans 160 0 0 0 GND
+port 5 nsew
+<< end >>

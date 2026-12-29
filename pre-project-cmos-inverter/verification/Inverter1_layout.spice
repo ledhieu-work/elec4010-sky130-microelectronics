@@ -1,0 +1,15 @@
+* NGSPICE file created from Inverter1.ext - technology: sky130A
+
+.subckt sky130_fd_pr__nfet_01v8_VZA82K B D S G
+X0 S G D B sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_QW7RWQ B D S G
+X0 S G D B sky130_fd_pr__pfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+.ends
+
+.subckt Inverter1 A VOUT VDD GND
+Xsky130_fd_pr__nfet_01v8_VZA82K_0 GND VOUT GND A sky130_fd_pr__nfet_01v8_VZA82K
+Xsky130_fd_pr__pfet_01v8_QW7RWQ_0 VDD VDD VOUT A sky130_fd_pr__pfet_01v8_QW7RWQ
+.ends
+

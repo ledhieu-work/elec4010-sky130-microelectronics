@@ -1,0 +1,12 @@
+*.ext
+*.spice.bak
+*.log
+*.tmp
+*.aux
+*.out
+!**/comp_inv.out
+*.toc
+*.fdb_latexmk
+*.fls
+__pycache__/
+.DS_Store

@@ -1,0 +1,6 @@
+** sch_path: /home/hieu/projects/Inv_test1/Inverter1.sch
+.subckt Inverter1 VDD VOUT A GND
+*.PININFO VDD:I GND:I VOUT:O A:I
+XM1 VOUT A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=1 nf=1
+XM2 VOUT A GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1
+.ends
