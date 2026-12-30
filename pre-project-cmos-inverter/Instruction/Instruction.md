@@ -11,12 +11,13 @@ Step-by-step instructions and verified results for the **ELEC4010** CMOS inverte
 
 ```text
 pre-project-cmos-inverter/
-├── README.md
 ├── schematic/          # Inverter1.sch, Inv_test1.sch
 ├── layout/             # Inverter1.mag + subcell .mag files
 ├── simulation/         # Inverter1.spice, Inv_test1.spice
 ├── verification/       # Inverter1_layout.spice, comp_inv.out
-└── report/             # Screenshots & LaTeX report PDF
+└── instruction/
+    ├── README.md
+    └── Image/          # Screenshots
 ```
 
 ---
@@ -40,7 +41,7 @@ pre-project-cmos-inverter/
 2. Wire both gates to `A`, both drains to `VOUT`, PMOS source/bulk to `VDD`, and NMOS source/bulk to `GND`.
 3. Enable **Simulation → LVS → LVS netlist: Top level is a .subckt** and click **Netlist** to generate `Inverter1.spice`.
 
-![CMOS Inverter Schematic](./report/XschemDesign.png)
+![CMOS Inverter Schematic](./Image/XschemDesign.png)
 
 ### Step 2: DC VTC Simulation (Ngspice)
 1. Create `schematic/Inv_test1.sch` instantiating the `Inverter1` symbol with `V2 = 1.8 V` (`VDD`), `V1 = 0` (`A`), and the `sky130` `tt` corner model.
@@ -54,8 +55,8 @@ pre-project-cmos-inverter/
    ```
 3. Click **Netlist**, then **Simulate** to plot $V_{\text{OUT}}$ vs. $V_A$.
 
-![DC Sweep Testbench](./report/TestDesign.png)
-![DC VTC Simulation Result](./report/SimulatedResult.png)
+![DC Sweep Testbench](./Image/TestDesign.png)
+![DC VTC Simulation Result](./Image/SimulatedResult.png)
 
 * **Extracted DC Metrics (`tt` corner, $V_{DD} = 1.8\text{ V}$):**
   * $V_{OH} = 1.80\text{ V}$, $V_{OL} = 0.00\text{ V}$
@@ -66,7 +67,7 @@ pre-project-cmos-inverter/
 1. Open Magic with the `sky130A` tech setup and create `layout/Inverter1.mag`.
 2. Place `sky130_fd_pr__pfet_01v8` above `sky130_fd_pr__nfet_01v8` (`W = 1`, `L = 0.150`, `Fingers = 1`, `M = 1`) with guard rings enabled and facing inner guard-ring contacts disabled.
 
-![Two-FET Placement in Magic](./report/Layout_twoFET.png)
+![Two-FET Placement in Magic](./Image/Layout_twoFET.png)
 
 3. Route all four nets on `met1` (width $\ge 0.14\text{ }\mu\text{m}$, spacing $\ge 0.14\text{ }\mu\text{m}$): PMOS source up to `VDD` (`ntap`), NMOS source down to `GND` (`ptap`), inner gates vertically for `A`, and right drains vertically for `VOUT`.
 4. Label and create ports directly on top-cell `met1`:
@@ -82,7 +83,7 @@ pre-project-cmos-inverter/
    save Inverter1.mag
    ```
 
-![Final Physical Layout](./report/MagicLayout.png)
+![Final Physical Layout](./Image/MagicLayout.png)
 
 ### Step 4: Design Rule Checking (DRC)
 Run inside Magic's `tkcon`:
@@ -93,7 +94,7 @@ drc count
 ```
 * **Result:** `Total DRC errors found: 0` (`DRC=0`).
 
-![DRC Clean Verification](./report/DRCCheck.png)
+![DRC Clean Verification](./Image/DRCCheck.png)
 
 ### Step 5: Extraction & LVS Verification (Netgen)
 1. Remove any stale `.ext` files, then extract from Magic `tkcon`:
@@ -112,4 +113,4 @@ drc count
    ```
 * **Result:** `Cell pin lists are equivalent.` / **`Final result: Circuits match uniquely.`** (2 devices, 4 nets, 4 matched ports: `VDD`, `GND`, `A`, `VOUT`).
 
-![Netgen LVS Pass](./report/LVSCheck.png)
+![Netgen LVS Pass](./Image/LVSCheck.png)
